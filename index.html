@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive Daily Diet Entry Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #FFB7C5 0%, #C8A2C8 50%, #BFEFFF 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #5D5D5D;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 192, 203, 0.3);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 50%, #E0E6FF 100%);
+      padding: 30px;
+      text-align: center;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .header p {
+      font-size: 1.1em;
+      opacity: 0.95;
+    }
+
+    .form-section {
+      padding: 40px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #8B7355;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 15px;
+      border: 2px solid #F0E6FF;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #FEFEFE;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #DDA0DD;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(221, 160, 221, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 15px;
+      background: #FFF5FF;
+      border: 2px solid #F0E6FF;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-item:hover {
+      border-color: #E6B3FF;
+      background: #F8F0FF;
+      transform: translateY(-1px);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #DDA0DD;
+    }
+
+    .section-title {
+      font-size: 1.5em;
+      color: #B565A7;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #E6B3FF;
+      display: inline-block;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 50%, #C8A2C8 100%);
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(221, 160, 221, 0.3);
+      display: block;
+      margin: 30px auto 0;
+      min-width: 200px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(221, 160, 221, 0.4);
+      background: linear-gradient(135deg, #FF91A4 0%, #C47ACD 50%, #B585B8 100%);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .records-section {
+      background: linear-gradient(135deg, #FFF5FF 0%, #F0E6FF 100%);
+      padding: 40px;
+      border-top: 1px solid #E6B3FF;
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(221, 160, 221, 0.15);
+      border: 1px solid #F0E6FF;
+    }
+
+    .records-table th {
+      background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 50%, #E0E6FF 100%);
+      color: white;
+      padding: 20px 15px;
+      text-align: left;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 12px;
+    }
+
+    .records-table td {
+      padding: 15px;
+      border-bottom: 1px solid #F0E6FF;
+      vertical-align: top;
+    }
+
+    .records-table tr:hover {
+      background: #FFF5FF;
+    }
+
+    .records-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      background: #DDA0DD;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .calories-high { 
+      background: linear-gradient(135deg, #FFB3B3 0%, #FF9999 100%); 
+      color: #8B0000;
+    }
+    .calories-medium { 
+      background: linear-gradient(135deg, #B3E5D1 0%, #99D6B3 100%); 
+      color: #2E8B57;
+    }
+    .calories-low { 
+      background: linear-gradient(135deg, #B3D9FF 0%, #99CCFF 100%); 
+      color: #4682B4;
+    }
+
+    .input-help {
+      font-size: 12px;
+      color: #B565A7;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .nutrition-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      .form-section {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 2em;
+      }
+    }
+
+    .required {
+      color: #FF69B4;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .activity-level {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px;
+      border: 2px solid #F0E6FF;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #FFF5FF;
+    }
+
+    .radio-item:hover {
+      border-color: #E6B3FF;
+      background: #F8F0FF;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(221, 160, 221, 0.2);
+    }
+
+    .radio-item input[type="radio"]:checked + .radio-content {
+      color: #B565A7;
+      font-weight: 600;
+    }
+
+    .radio-item:has(input[type="radio"]:checked) {
+      border-color: #DDA0DD;
+      background: linear-gradient(135deg, #F8F0FF 0%, #F0E6FF 100%);
+      box-shadow: 0 5px 15px rgba(221, 160, 221, 0.25);
+    }
+
+    .radio-item input[type="radio"] {
+      accent-color: #DDA0DD;
+    }
+
+    /* Enhanced pastel styling for various elements */
+    .radio-content strong {
+      color: #8B7355;
+    }
+
+    .radio-content small {
+      color: #B565A7;
+    }
+
+    /* Custom styling for select dropdowns */
+    select option {
+      background: #FFF5FF;
+      color: #5D5D5D;
+    }
+
+    /* Additional pastel badge colors for dietary tags */
+    .badge.vegetarian { background: linear-gradient(135deg, #C8E6C9 0%, #A5D6A7 100%); color: #2E7D32; }
+    .badge.vegan { background: linear-gradient(135deg, #E1F5FE 0%, #B3E5FC 100%); color: #0277BD; }
+    .badge.gluten-free { background: linear-gradient(135deg, #FFF3E0 0%, #FFCC02 100%); color: #E65100; }
+    .badge.dairy-free { background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%); color: #7B1FA2; }
+    .badge.keto { background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD9 100%); color: #C2185B; }
+    .badge.low-carb { background: linear-gradient(135deg, #E8F5E8 0%, #C8E6C9 100%); color: #388E3C; }
+    .badge.high-protein { background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%); color: #F57C00; }
+    .badge.organic { background: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%); color: #00695C; }
+
+    /* Soft hover effects */
+    .form-group input:hover,
+    .form-group select:hover,
+    .form-group textarea:hover {
+      border-color: #E6B3FF;
+      background: #FEFEFE;
+    }
+
+    /* Custom scrollbar for webkit browsers */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #FFF5FF;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #DDA0DD 0%, #C8A2C8 100%);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #C47ACD 0%, #B585B8 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🥗 Daily Diet Tracker</h1>
+      <p>Track your nutrition journey with detailed meal logging</p>
+    </div>
+
+    <div class="form-section">
+      <form id="dietForm">
+        <!-- Personal Information -->
+        <h2 class="section-title">👤 Personal Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullname">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age <span class="required">*</span></label>
+              <input type="number" id="age" name="age" min="1" max="120" placeholder="25" required>
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender <span class="required">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">--Select Gender--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+                <option value="prefer-not-to-say">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="height">Height (cm)</label>
+              <input type="number" id="height" name="height" min="100" max="250" placeholder="170">
+              <div class="input-help">Optional - helps calculate BMI</div>
+            </div>
+            <div class="form-group">
+              <label for="weight">Weight (kg)</label>
+              <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" placeholder="70.5">
+              <div class="input-help">Optional - helps calculate BMI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Level -->
+        <h2 class="section-title">🏃 Activity Level</h2>
+        <div class="activity-level">
+          <label class="radio-item">
+            <input type="radio" name="activity" value="sedentary">
+            <div class="radio-content">
+              <strong>Sedentary</strong><br>
+              <small>Little to no exercise</small>
+            </div>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="activity" value="light">
+            <div class="radio-content">
+              <strong>Lightly Active</strong><br>
+              <small>Light exercise 1-3 days/week</small>
+            </div>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="activity" value="moderate">
+            <div class="radio-content">
+              <strong>Moderately Active</strong><br>
+              <small>Moderate exercise 3-5 days/week</small>
+            </div>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="activity" value="very">
+            <div class="radio-content">
+              <strong>Very Active</strong><br>
+              <small>Hard exercise 6-7 days/week</small>
+            </div>
+          </label>
+        </div>
+
+        <!-- Meal Information -->
+        <h2 class="section-title">🍽️ Meal Information</h2>
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="meal">Meal Type <span class="required">*</span></label>
+              <select id="meal" name="meal" required>
+                <option value="">--Select Meal--</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="mid-morning-snack">Mid-Morning Snack</option>
+                <option value="lunch">Lunch</option>
+                <option value="afternoon-snack">Afternoon Snack</option>
+                <option value="dinner">Dinner</option>
+                <option value="late-night-snack">Late Night Snack</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Date <span class="required">*</span></label>
+              <input type="date" id="date" name="date" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mealtime">Meal Time</label>
+            <input type="time" id="mealtime" name="mealtime" placeholder="e.g., 12:30">
+          </div>
+          <div class="form-group">
+            <label for="food">Food Items <span class="required">*</span></label>
+            <textarea id="food" name="food" placeholder="Describe your meal in detail&#10;e.g., 1 cup brown rice, 150g grilled chicken breast, mixed vegetables (broccoli, carrots, bell peppers), 1 tbsp olive oil" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="portion">Portion Size</label>
+            <select id="portion" name="portion">
+              <option value="">--Select Portion--</option>
+              <option value="small">Small</option>
+              <option value="medium">Medium</option>
+              <option value="large">Large</option>
+              <option value="extra-large">Extra Large</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Nutritional Information -->
+        <h2 class="section-title">📊 Nutritional Information</h2>
+        <div class="nutrition-grid">
+          <div class="form-group">
+            <label for="calories">Calories <span class="required">*</span></label>
+            <input type="number" id="calories" name="calories" min="0" max="5000" placeholder="350" required>
+          </div>
+          <div class="form-group">
+            <label for="protein">Protein (g)</label>
+            <input type="number" id="protein" name="protein" min="0" step="0.1" placeholder="25.5">
+          </div>
+          <div class="form-group">
+            <label for="carbs">Carbs (g)</label>
+            <input type="number" id="carbs" name="carbs" min="0" step="0.1" placeholder="45.0">
+          </div>
+          <div class="form-group">
+            <label for="fat">Fat (g)</label>
+            <input type="number" id="fat" name="fat" min="0" step="0.1" placeholder="12.0">
+          </div>
+          <div class="form-group">
+            <label for="fiber">Fiber (g)</label>
+            <input type="number" id="fiber" name="fiber" min="0" step="0.1" placeholder="5.5">
+          </div>
+          <div class="form-group">
+            <label for="sugar">Sugar (g)</label>
+            <input type="number" id="sugar" name="sugar" min="0" step="0.1" placeholder="8.0">
+          </div>
+          <div class="form-group">
+            <label for="sodium">Sodium (mg)</label>
+            <input type="number" id="sodium" name="sodium" min="0" step="1" placeholder="500">
+          </div>
+          <div class="form-group">
+            <label for="water">Water Intake (ml)</label>
+            <input type="number" id="water" name="water" min="0" step="50" placeholder="250">
+          </div>
+        </div>
+
+        <!-- Dietary Preferences -->
+        <h2 class="section-title">🌱 Dietary Tags</h2>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="vegetarian">
+            <span>Vegetarian</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="vegan">
+            <span>Vegan</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="gluten-free">
+            <span>Gluten-Free</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="dairy-free">
+            <span>Dairy-Free</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="keto">
+            <span>Keto-Friendly</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="low-carb">
+            <span>Low-Carb</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="high-protein">
+            <span>High-Protein</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="dietary[]" value="organic">
+            <span>Organic</span>
+          </label>
+        </div>
+
+        <!-- Additional Information -->
+        <h2 class="section-title">💭 Additional Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mood">Mood After Eating</label>
+            <select id="mood" name="mood">
+              <option value="">--Select Mood--</option>
+              <option value="energized">Energized</option>
+              <option value="satisfied">Satisfied</option>
+              <option value="sleepy">Sleepy</option>
+              <option value="bloated">Bloated</option>
+              <option value="still-hungry">Still Hungry</option>
+              <option value="nauseous">Nauseous</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hunger-before">Hunger Level (Before)</label>
+            <select id="hunger-before" name="hunger-before">
+              <option value="">--Select Level--</option>
+              <option value="1">1 - Not hungry at all</option>
+              <option value="2">2 - Slightly hungry</option>
+              <option value="3">3 - Moderately hungry</option>
+              <option value="4">4 - Very hungry</option>
+              <option value="5">5 - Extremely hungry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="satisfaction">Satisfaction Level (After)</label>
+            <select id="satisfaction" name="satisfaction">
+              <option value="">--Select Level--</option>
+              <option value="1">1 - Still hungry</option>
+              <option value="2">2 - Slightly satisfied</option>
+              <option value="3">3 - Moderately satisfied</option>
+              <option value="4">4 - Very satisfied</option>
+              <option value="5">5 - Overly full</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" placeholder="Any additional comments about this meal, ingredients, preparation method, allergic reactions, etc." rows="3"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">📝 Log Meal Entry</button>
+      </form>
+    </div>
+
+    <div class="records-section">
+      <h2 class="section-title">📋 Recent Diet Records</h2>
+      <div style="overflow-x: auto;">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date & Time</th>
+              <th>Meal</th>
+              <th>Food Items</th>
+              <th>Calories</th>
+              <th>Macros (P/C/F)</th>
+              <th>Tags</th>
+              <th>Mood</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sarah Johnson</td>
+              <td>
+                2025-08-25<br>
+                <small>12:30 PM</small>
+              </td>
+              <td><span class="badge">Lunch</span></td>
+              <td>Quinoa bowl with grilled chicken, avocado, cherry tomatoes, cucumber</td>
+              <td><span class="badge calories-medium">420</span></td>
+              <td>32g / 35g / 18g</td>
+              <td>
+                <span class="badge high-protein">High-Protein</span>
+                <span class="badge gluten-free">Gluten-Free</span>
+              </td>
+              <td>😊 Energized</td>
+            </tr>
+            <tr>
+              <td>Mike Chen</td>
+              <td>
+                2025-08-25<br>
+                <small>7:30 AM</small>
+              </td>
+              <td><span class="badge">Breakfast</span></td>
+              <td>Oatmeal with berries, nuts, and honey</td>
+              <td><span class="badge calories-low">280</span></td>
+              <td>12g / 45g / 8g</td>
+              <td>
+                <span class="badge vegetarian">Vegetarian</span>
+                <span class="badge organic">Organic</span>
+              </td>
+              <td>😌 Satisfied</td>
+            </tr>
+            <tr>
+              <td>Emma Davis</td>
+              <td>
+                2025-08-24<br>
+                <small>7:00 PM</small>
+              </td>
+              <td><span class="badge">Dinner</span></td>
+              <td>Grilled salmon, roasted vegetables, sweet potato</td>
+              <td><span class="badge calories-high">550</span></td>
+              <td>38g / 42g / 22g</td>
+              <td>
+                <span class="badge high-protein">High-Protein</span>
+                <span class="badge dairy-free">Dairy-Free</span>
+              </td>
+              <td>😴 Sleepy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set today's date as default
+    document.getElementById('date').valueAsDate = new Date();
+    
+    // Form submission handler
+    document.getElementById('dietForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData.entries());
+      
+      // Handle multiple checkboxes
+      const dietary = Array.from(document.querySelectorAll('input[name="dietary[]"]:checked'))
+                          .map(cb => cb.value);
+      data.dietary = dietary;
+      
+      // Display success message
+      alert('Diet entry logged successfully! 🎉\n\nYour meal has been recorded with all the nutritional information.');
+      
+      // In a real application, you would send this data to a server
+      console.log('Diet Entry Data:', data);
+      
+      // Reset form
+      this.reset();
+      document.getElementById('date').valueAsDate = new Date();
+    });
+    
+    // Auto-calculate BMI if height and weight are provided
+    function calculateBMI() {
+      const height = parseFloat(document.getElementById('height').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+      
+      if (height && weight) {
+        const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+        console.log('BMI:', bmi);
+      }
+    }
+    
+    document.getElementById('height').addEventListener('input', calculateBMI);
+    document.getElementById('weight').addEventListener('input', calculateBMI);
+  </script>
+</body>
+</html>
